@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – FreshMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <a href="/" class="logo">🛒 Fresh<span>Mart</span></a>
+    <div class="left-content">
+      <div class="left-badge">🌿 Welcome Back</div>
+      <h1>Good to see<br>you <em>again!</em></h1>
+      <p>Log in to browse fresh fruits & vegetables and pick up where you left off.</p>
+      <div class="left-features">
+        <div class="feature-item"><span class="fi-icon">🍎</span><span>500+ fresh products</span></div>
+        <div class="feature-item"><span class="fi-icon">🚀</span><span>2-hour delivery</span></div>
+        <div class="feature-item"><span class="fi-icon">💚</span><span>100% organic</span></div>
+      </div>
+      <div class="floating-card fc-1">
+        <span>🥦</span> Just restocked!
+      </div>
+      <div class="floating-card fc-2">
+        🛒 12 items in trending
+      </div>
+    </div>
+    <div class="left-art">🍊🍋🥑🍇🍓🥕</div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              {{ '✅' if category == 'success' else '⚠️' }} {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="form-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your FreshMart account</p>
+      </div>
+
+      <form method="POST" action="/login" class="auth-form">
+
+        <div class="field-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              required
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pw" onclick="togglePassword('password')">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <span>Login to FreshMart</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <p class="switch-auth">
+        Don't have an account?
+        <a href="/register">Create one free →</a>
+      </p>
+
+      <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+  </div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

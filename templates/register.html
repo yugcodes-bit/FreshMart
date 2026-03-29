@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – FreshMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <a href="/" class="logo">🛒 Fresh<span>Mart</span></a>
+    <div class="left-content">
+      <div class="left-badge">🎉 Join FreshMart</div>
+      <h1>Start eating<br><em>fresh</em> today!</h1>
+      <p>Create your free account and get ₹50 off your very first order of fresh fruits & vegetables.</p>
+      <div class="left-features">
+        <div class="feature-item"><span class="fi-icon">🎁</span><span>₹50 off first order</span></div>
+        <div class="feature-item"><span class="fi-icon">📦</span><span>Free delivery over ₹299</span></div>
+        <div class="feature-item"><span class="fi-icon">🔒</span><span>Secure & private</span></div>
+      </div>
+      <div class="floating-card fc-1">
+        <span>🍓</span> 200 new members today!
+      </div>
+      <div class="floating-card fc-2">
+        ✅ Free signup, always
+      </div>
+    </div>
+    <div class="left-art">🍎🥦🍋🥕🍇🌽</div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              {{ '✅' if category == 'success' else '⚠️' }} {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="form-header">
+        <h2>Create Account</h2>
+        <p>Join thousands of happy FreshMart customers</p>
+      </div>
+
+      <form method="POST" action="/register" class="auth-form">
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">📧</span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="phone">Phone Number</label>
+          <div class="input-wrap">
+            <span class="input-icon">📱</span>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+91 98765 43210"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a strong password"
+              required
+              oninput="checkStrength(this.value)"
+            />
+            <button type="button" class="toggle-pw" onclick="togglePassword('password')">👁</button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="strength-bar">
+            <div class="strength-fill" id="strengthFill"></div>
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="confirm_password">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔑</span>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              placeholder="Repeat your password"
+              required
+            />
+            <button type="button" class="toggle-pw" onclick="togglePassword('confirm_password')">👁</button>
+          </div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms" required/>
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <span>Create My Account</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <p class="switch-auth">
+        Already have an account?
+        <a href="/login">Log in here →</a>
+      </p>
+
+      <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+  </div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

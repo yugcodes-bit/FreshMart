@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed – FreshMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--cream); }
+    .confirmed-card {
+      background:#fff; border-radius:28px; padding:3rem 2.5rem;
+      max-width:520px; width:90%; text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,.10);
+      animation: popIn .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes popIn {
+      from { transform:scale(.8); opacity:0; }
+      to   { transform:scale(1);  opacity:1; }
+    }
+    .tick {
+      width:80px; height:80px; border-radius:50%;
+      background:linear-gradient(135deg,#2d6a4f,#52b788);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.5rem; margin:0 auto 1.5rem;
+      animation: tickPop .6s .3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes tickPop {
+      from { transform:scale(0); }
+      to   { transform:scale(1); }
+    }
+    .confirmed-card h1 {
+      font-family:'Playfair Display',serif;
+      font-size:2rem; font-weight:900; color:var(--dark); margin-bottom:.5rem;
+    }
+    .confirmed-card p { color:var(--muted); font-size:.95rem; line-height:1.7; margin-bottom:1.5rem; }
+    .order-meta {
+      background:var(--cream); border-radius:14px;
+      padding:1rem 1.4rem; margin-bottom:1.5rem; text-align:left;
+    }
+    .om-row {
+      display:flex; justify-content:space-between;
+      font-size:.88rem; padding:.35rem 0;
+      border-bottom:1px solid rgba(0,0,0,.05);
+      color:var(--text);
+    }
+    .om-row:last-child { border:none; }
+    .om-row span:last-child { font-weight:700; color:var(--green); }
+    .items-list { text-align:left; margin-bottom:1.5rem; }
+    .items-list h4 { font-size:.9rem; font-weight:700; color:var(--dark); margin-bottom:.6rem; }
+    .conf-item {
+      display:flex; justify-content:space-between;
+      font-size:.85rem; color:var(--text); padding:.3rem 0;
+    }
+    .btn-home {
+      display:inline-block; padding:.9rem 2.4rem;
+      background:linear-gradient(135deg,var(--green),#40916c);
+      color:#fff; border-radius:50px; text-decoration:none;
+      font-weight:700; font-size:1rem;
+      box-shadow:0 8px 25px rgba(45,106,79,.3);
+      transition:all .25s;
+    }
+    .btn-home:hover { transform:translateY(-2px); }
+    .eta { font-size:.85rem; color:var(--green); font-weight:600; margin-top:1rem; }
+  </style>
+</head>
+<body>
+  <div class="confirmed-card">
+    <div class="tick">✅</div>
+    <h1>Order Placed!</h1>
+    <p>Your fresh order is confirmed and will be delivered to your doorstep soon.</p>
+
+    <div class="order-meta">
+      <div class="om-row"><span>Order ID</span><span>#{{ order.id }}</span></div>
+      <div class="om-row"><span>Deliver To</span><span>{{ order.address }}</span></div>
+      <div class="om-row"><span>Total Paid</span><span>₹{{ order.total }}</span></div>
+      <div class="om-row"><span>Status</span><span>{{ order.status }}</span></div>
+    </div>
+
+    <div class="items-list">
+      <h4>Items Ordered:</h4>
+      {% for item in items %}
+        <div class="conf-item">
+          <span>{{ item.emoji }} {{ item.name }} × {{ item.qty }}</span>
+          <span>₹{{ item.price * item.qty }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <a href="/" class="btn-home">🏠 Back to Home</a>
+    <div class="eta">🚀 Estimated delivery in 2 hours</div>
+  </div>
+
+  <script>
+    // Clear cart after order placed
+    sessionStorage.removeItem('cart');
+  </script>
+</body>
+</html>

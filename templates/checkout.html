@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – FreshMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+</head>
+<body>
+
+  <nav class="co-nav">
+    <a href="/" class="logo">🛒 Fresh<span>Mart</span></a>
+    <span class="co-step">🔒 Secure Checkout</span>
+  </nav>
+
+  <div class="co-container">
+
+    <!-- LEFT: Delivery form -->
+    <div class="co-left">
+      <h2>Delivery Details</h2>
+      <p class="co-sub">Tell us where to deliver your fresh order</p>
+
+      <form method="POST" action="/checkout" id="checkoutForm" class="co-form">
+        <input type="hidden" name="items" id="hiddenItems"/>
+        <input type="hidden" name="total" id="hiddenTotal"/>
+
+        <div class="co-field">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your full name" required/>
+        </div>
+
+        <div class="co-field">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+91 98765 43210" required/>
+        </div>
+
+        <div class="co-field">
+          <label>Delivery Address</label>
+          <input type="text" name="address" placeholder="House no, Street, Area" required/>
+        </div>
+
+        <div class="co-row">
+          <div class="co-field">
+            <label>City</label>
+            <input type="text" name="city" placeholder="Pune" required/>
+          </div>
+          <div class="co-field">
+            <label>PIN Code</label>
+            <input type="text" name="pincode" placeholder="411001" required maxlength="6"/>
+          </div>
+        </div>
+
+        <div class="co-field">
+          <label>Delivery Note (optional)</label>
+          <input type="text" name="note" placeholder="e.g. Leave at door"/>
+        </div>
+
+        <div class="payment-box">
+          <h4>Payment Method</h4>
+          <label class="pay-option selected">
+            <input type="radio" name="payment" value="cod" checked/>
+            💵 Cash on Delivery
+          </label>
+          <label class="pay-option disabled-opt">
+            <input type="radio" name="payment" value="online" disabled/>
+            💳 Online Payment <span class="coming">(Coming soon)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-place-order">
+          ✅ Place My Order
+        </button>
+      </form>
+    </div>
+
+    <!-- RIGHT: Order summary -->
+    <div class="co-right">
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="os-items" id="osSummary">
+          <div style="color:#999;font-size:.9rem">Loading cart...</div>
+        </div>
+        <div class="os-divider"></div>
+        <div class="os-row"><span>Subtotal</span><span id="osSubtotal">₹0</span></div>
+        <div class="os-row"><span>Delivery Fee</span><span class="free">FREE</span></div>
+        <div class="os-row total-row"><span>Total</span><strong id="osTotal">₹0</strong></div>
+        <div class="delivery-badge">🚀 Estimated delivery: <strong>2 hours</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // Load cart from sessionStorage
+  const cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  // Fill summary
+  const summaryEl = document.getElementById('osSummary');
+  if (cart.length === 0) {
+    summaryEl.innerHTML = '<div style="color:#999">No items in cart. <a href="/">Go back</a></div>';
+  } else {
+    summaryEl.innerHTML = cart.map(i => `
+      <div class="os-item">
+        <span>${i.emoji} ${i.name} × ${i.qty}</span>
+        <span>₹${i.price * i.qty}</span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('osSubtotal').textContent = `₹${total}`;
+  document.getElementById('osTotal').textContent     = `₹${total}`;
+
+  // Pass cart data to Flask on submit
+  document.getElementById('checkoutForm').addEventListener('submit', function() {
+    document.getElementById('hiddenItems').value = JSON.stringify(cart);
+    document.getElementById('hiddenTotal').value = total;
+  });
+</script>
+</body>
+</html>
